@@ -5,6 +5,7 @@ import TextSection from './sections/TextSection';
 import GridSection from './sections/GridSection';
 import ImageSection from './sections/ImageSection';
 import SpacerSection from './sections/SpacerSection';
+import ContainerSection from './sections/ContainerSection';
 
 interface PreviewModeProps {
   sections: Section[];
@@ -12,22 +13,80 @@ interface PreviewModeProps {
 }
 
 export default function PreviewMode({ sections, onExitPreview }: PreviewModeProps) {
-  const renderSection = (section: Section) => {
-    const commonProps = {
-      section,
-      onUpdate: () => {}, // No updates in preview mode
-      isPreviewMode: true,
-    };
+  // Helper functions for preview mode (no-ops)
+  const handleUpdate = (sectionId: string, updates: any) => {};
+  const handleSelect = (sectionId: string | null) => {};
+  const handleAdd = (type: any, index?: number, parentId?: string) => {};
+  const handleDelete = (sectionId: string) => {};
 
+  // Get child sections for containers and grids
+  const getChildSections = (parentId: string): Section[] => {
+    return sections.filter(section => section.parentId === parentId);
+  };
+
+  const getGridItemSections = (gridItemId: string): Section[] => {
+    return sections.filter(section => section.parentId === gridItemId);
+  };
+
+  const renderSection = (section: Section): JSX.Element | null => {
     switch (section.type) {
       case 'text':
-        return <TextSection key={section.id} {...commonProps} />;
+        return (
+          <TextSection 
+            key={section.id}
+            section={section as any}
+            onUpdate={handleUpdate}
+            isPreviewMode={true}
+          />
+        );
       case 'grid':
-        return <GridSection key={section.id} {...commonProps} />;
+        return (
+          <GridSection 
+            key={section.id}
+            section={section as any}
+            onUpdate={handleUpdate}
+            isPreviewMode={true}
+            getGridItemSections={getGridItemSections}
+            selectedSectionId={null}
+            onSelectSection={handleSelect}
+            onAddSection={handleAdd}
+            onUpdateSection={handleUpdate}
+            onDeleteSection={handleDelete}
+          />
+        );
       case 'image':
-        return <ImageSection key={section.id} {...commonProps} />;
+        return (
+          <ImageSection 
+            key={section.id}
+            section={section as any}
+            onUpdate={handleUpdate}
+            isPreviewMode={true}
+          />
+        );
       case 'spacer':
-        return <SpacerSection key={section.id} {...commonProps} />;
+        return (
+          <SpacerSection 
+            key={section.id}
+            section={section as any}
+            onUpdate={handleUpdate}
+            isPreviewMode={true}
+          />
+        );
+      case 'container':
+        return (
+          <ContainerSection 
+            key={section.id}
+            section={section as any}
+            onUpdate={handleUpdate}
+            childSections={getChildSections(section.id)}
+            selectedSectionId={null}
+            onSelectSection={handleSelect}
+            onAddSection={handleAdd}
+            onUpdateSection={handleUpdate}
+            onDeleteSection={handleDelete}
+            isPreviewMode={true}
+          />
+        );
       default:
         return null;
     }
@@ -73,6 +132,7 @@ export default function PreviewMode({ sections, onExitPreview }: PreviewModeProp
         ) : (
           <div className="py-8">
             {sections
+              .filter(section => !section.parentId) // Only render top-level sections
               .sort((a, b) => a.order - b.order)
               .map((section) => (
                 <div
