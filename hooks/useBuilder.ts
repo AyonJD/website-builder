@@ -76,7 +76,7 @@ export function useBuilder() {
       ...prev,
       sections: prev.sections.map(section =>
         section.id === sectionId
-          ? { ...section, ...updates }
+          ? { ...section, ...updates } as Section
           : section
       ),
     }));

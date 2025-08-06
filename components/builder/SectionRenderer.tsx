@@ -101,8 +101,13 @@ export default function SectionRenderer({
           : 'hover:ring-2 hover:ring-blue-300 hover:ring-opacity-50'
       } transition-all ${!isPreviewMode ? 'cursor-pointer' : ''}`}
       onClick={!isPreviewMode ? handleClick : undefined}
-      style={section.customCSS ? { cssText: section.customCSS } : undefined}
+      data-section-id={section.id}
     >
+      {section.customCSS && (
+        <style dangerouslySetInnerHTML={{
+          __html: `[data-section-id="${section.id}"] { ${section.customCSS} }`
+        }} />
+      )}
       {renderSection()}
       
       {/* Selection Controls */}

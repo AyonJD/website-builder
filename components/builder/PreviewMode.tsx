@@ -135,11 +135,15 @@ export default function PreviewMode({ sections, onExitPreview }: PreviewModeProp
               .filter(section => !section.parentId) // Only render top-level sections
               .sort((a, b) => a.order - b.order)
               .map((section) => (
-                <div
-                  key={section.id}
-                  style={section.customCSS ? { cssText: section.customCSS } : undefined}
-                >
-                  {renderSection(section)}
+                <div key={section.id}>
+                  {section.customCSS && (
+                    <style dangerouslySetInnerHTML={{
+                      __html: `[data-section-id="${section.id}"] { ${section.customCSS} }`
+                    }} />
+                  )}
+                  <div data-section-id={section.id}>
+                    {renderSection(section)}
+                  </div>
                 </div>
               ))}
           </div>

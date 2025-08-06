@@ -20,9 +20,7 @@ export default function GridPropertyEditor({ section, onUpdate }: GridPropertyEd
   const addGridItem = () => {
     const newItem = {
       id: uuidv4(),
-      content: `Grid Item ${props.items.length + 1}`,
       backgroundColor: '#f3f4f6',
-      textColor: '#111827',
       padding: 16,
       borderRadius: 8,
     };
@@ -105,31 +103,38 @@ export default function GridPropertyEditor({ section, onUpdate }: GridPropertyEd
                 </button>
               </div>
               
-              <input
-                type="text"
-                value={item.content}
-                onChange={(e) => updateGridItem(item.id, { content: e.target.value })}
-                placeholder="Item content"
-                className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
-              />
+              <div className="text-xs text-gray-500 italic">
+                Grid items can contain sections (drag elements here)
+              </div>
               
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-xs text-gray-600 mb-1">Background</label>
                   <input
                     type="color"
-                    value={item.backgroundColor}
+                    value={item.backgroundColor || '#f3f4f6'}
                     onChange={(e) => updateGridItem(item.id, { backgroundColor: e.target.value })}
                     className="w-full h-6 border border-gray-300 rounded"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-600 mb-1">Text Color</label>
+                  <label className="block text-xs text-gray-600 mb-1">Padding</label>
                   <input
-                    type="color"
-                    value={item.textColor}
-                    onChange={(e) => updateGridItem(item.id, { textColor: e.target.value })}
-                    className="w-full h-6 border border-gray-300 rounded"
+                    type="number"
+                    value={item.padding}
+                    onChange={(e) => updateGridItem(item.id, { padding: parseInt(e.target.value) })}
+                    className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
+                    min="0"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-600 mb-1">Border Radius</label>
+                  <input
+                    type="number"
+                    value={item.borderRadius}
+                    onChange={(e) => updateGridItem(item.id, { borderRadius: parseInt(e.target.value) })}
+                    className="w-full px-2 py-1 text-xs border border-gray-300 rounded"
+                    min="0"
                   />
                 </div>
               </div>
